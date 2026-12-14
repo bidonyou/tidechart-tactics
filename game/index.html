@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidechart Tactics — turn-based tactics of the rising tide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="title-block">
+    <h1>⚓ Tidechart Tactics</h1>
+    <p id="subtitle">Chart the reef. Ride the tide. Sink the ink fleet.</p>
+  </div>
+  <div id="mission-tabs" role="tablist" aria-label="Missions"></div>
+  <div id="top-actions">
+    <button id="btn-demo" type="button">▶ Auto-play demo</button>
+    <button id="btn-sound" type="button">🔊 Sound on</button>
+    <button id="btn-help" type="button">? How to play</button>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="board" width="768" height="576" tabindex="0"
+      aria-label="Tactics board. Click a highlighted tile to move, click an enemy in the red ring to attack."></canvas>
+    <div id="objective-bar">
+      <strong id="mission-title"></strong>
+      <span id="objective"></span>
+    </div>
+  </section>
+
+  <aside id="side">
+    <div id="tide-box" class="panel">
+      <div id="round-line"><span id="round-label">Round 1</span><span id="score-label">Score 0</span></div>
+      <div id="tide-gauge" aria-label="Tide gauge">
+        <span class="tide-step" data-tide="0">Low</span>
+        <span class="tide-arrow">→</span>
+        <span class="tide-step" data-tide="1">Mid</span>
+        <span class="tide-arrow">→</span>
+        <span class="tide-step" data-tide="2">🌊 HIGH</span>
+        <span class="tide-arrow">→</span>
+        <span class="tide-step" data-tide="1b">Mid</span>
+      </div>
+      <p id="tide-note"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Turn order <span class="hint">(fastest first)</span></h2>
+      <div id="queue"></div>
+    </div>
+
+    <div id="unit-card" class="panel"></div>
+
+    <div id="forecast" class="panel" hidden></div>
+
+    <div id="actions" class="panel">
+      <button id="btn-attack" type="button">⚔ Attack</button>
+      <button id="btn-ability" type="button">✦ Ability</button>
+      <button id="btn-undo" type="button">↩ Undo move</button>
+      <button id="btn-wait" type="button">⏭ Wait / End turn</button>
+      <p id="action-hint"></p>
+    </div>
+
+    <div class="panel" id="log-panel">
+      <h2>Battle log</h2>
+      <ol id="log"></ol>
+    </div>
+  </aside>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-text"></p>
+    <div id="overlay-buttons"></div>
+  </div>
+</div>
+
+<div id="help" hidden>
+  <div id="help-card">
+    <h2>How to play Tidechart Tactics</h2>
+    <ul>
+      <li><strong>Turn order:</strong> every unit acts once per round, fastest first — see the queue. Your crew is teal-ringed, corsairs red-ringed.</li>
+      <li><strong>Move, then act:</strong> click a blue tile to move (white dots preview the path), then Attack, use an Ability, or Wait. You may attack without moving, and undo a move before acting.</li>
+      <li><strong>Forecast:</strong> hovering an enemy in the red ring shows hit %, damage, crit and counterattack before you commit.</li>
+      <li><strong>The tide:</strong> shallows (~) are walkable at low/mid tide but flood at HIGH tide — anyone standing there takes damage. ▲ warns you one round ahead. Shove enemies into flood, reef and rock for bonus damage.</li>
+      <li><strong>Terrain:</strong> palm groves give cover (-15% to be hit), hills give height (+hit, +damage), chart tables give +2 DEF. Forest and hills cost 2 movement.</li>
+      <li><strong>Abilities combine:</strong> Surveyor Marks (+15% hit, -2 DEF) → Captain Rallies (+2 ATK) → Harpooner hauls prey into range → Tidecaller surges them into the sea → Cannoneer mortars the cluster.</li>
+      <li><strong>Beware</strong> the Powder Imp: it explodes for 6 damage to everyone beside it when killed.</li>
+      <li><strong>Keyboard:</strong> arrows move the cursor, Enter confirms, Esc cancels targeting, Space waits, Tab jumps to the next target.</li>
+    </ul>
+    <button id="btn-help-close" type="button">Back to battle</button>
+  </div>
+</div>
+
+<footer>
+  <span>Tidechart Tactics — an original turn-based tactics game. Three missions, one rising tide.</span>
+  <span id="controls-hint">Mouse + keyboard · No network · Works offline</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
